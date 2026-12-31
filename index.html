@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDCAT Aggregate Calculator | UHS Punjab</title>
+<meta name="description" content="Calculate your UHS Punjab MBBS/BDS aggregate from Matric, FSc and MDCAT marks.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eef4ff;--mute:#a9b7d0;--m:#c4a7ff;--f:#5cc8ff;--d:#5ef2c9;--bad:#ff8fa3;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 14px;font-family:Sora,system-ui,sans-serif;color:var(--ink);background:#0b1430;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#5b3df5;top:-90px;left:-80px;opacity:.65}
+.o2{width:380px;height:380px;background:#0fb8a9;bottom:-90px;right:-60px;opacity:.55;animation-delay:-6s}
+.o3{width:260px;height:260px;background:#e0529c;top:45%;left:62%;opacity:.3;animation-delay:-11s}
+@keyframes drift{to{transform:translate(50px,35px) scale(1.12)}}
+main{width:100%;max-width:880px;padding:34px;border-radius:36px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:700;letter-spacing:-.02em}
+header p{color:var(--mute);font-size:.85rem;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;align-items:center}
+.field{margin-bottom:20px}
+label{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:9px;font-weight:600}
+label span{color:var(--c);font-weight:400}
+.box{display:flex;align-items:center;padding:0 20px;border-radius:20px;background:rgba(7,13,35,.38);box-shadow:inset 6px 6px 14px rgba(0,0,0,.38),inset -5px -5px 12px rgba(255,255,255,.08);border:1px solid transparent;transition:border-color .2s}
+.box:focus-within{border-color:var(--c)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:600 1.6rem Sora,system-ui,sans-serif;padding:15px 0;-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+input::placeholder{color:rgba(238,244,255,.25)}
+.box em{font-style:normal;color:var(--mute);font-size:.95rem}
+.field.err .box{border-color:var(--bad)}
+.msg{color:var(--bad);font-size:.75rem;min-height:0;margin-top:6px}
+button{width:100%;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--ink);font:600 .85rem Sora,sans-serif;cursor:pointer;box-shadow:6px 6px 16px rgba(0,0,0,.3),-4px -4px 12px rgba(255,255,255,.06)}
+button:active{box-shadow:inset 4px 4px 10px rgba(0,0,0,.35)}
+button:focus-visible{outline:2px solid var(--d);outline-offset:3px}
+.dial{position:relative;width:min(300px,100%);aspect-ratio:1;margin:auto;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:14px 14px 34px rgba(0,0,0,.4),-10px -10px 28px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.3)}
+svg{width:100%;height:100%;transform:rotate(-90deg)}
+circle{fill:none;stroke-width:14}
+.track{stroke:rgba(0,0,0,.32);stroke-width:18}
+.seg{transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#agg{font-size:clamp(2rem,8vw,2.7rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.center small{color:var(--mute);font-size:.78rem}
+ul{list-style:none;margin-top:26px}
+li{display:flex;align-items:center;gap:10px;font-size:.82rem;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
+li i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+li b{margin-left:auto;font-variant-numeric:tabular-nums}
+footer{margin-top:24px;text-align:center;color:var(--mute);font-size:.72rem;line-height:1.7}
+@media(max-width:700px){main{padding:24px 18px;border-radius:28px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main>
+<header>
+<h1>MDCAT Aggregate Calculator</h1>
+<p>UHS Punjab formula: Matric 10%, FSc 40%, MDCAT 50%</p>
+</header>
+<div class="grid">
+<form id="form" novalidate onsubmit="return false">
+<div class="field" style="--c:var(--m)"><label for="matric">Matric marks <span>10%</span></label><div class="box"><input id="matric" type="number" inputmode="decimal" min="0" max="1200" placeholder="0"><em>/ 1200</em></div><div class="msg" aria-live="polite"></div></div>
+<div class="field" style="--c:var(--f)"><label for="fsc">FSc marks <span>40%</span></label><div class="box"><input id="fsc" type="number" inputmode="decimal" min="0" max="1200" placeholder="0"><em>/ 1200</em></div><div class="msg" aria-live="polite"></div></div>
+<div class="field" style="--c:var(--d)"><label for="mdcat">MDCAT marks <span>50%</span></label><div class="box"><input id="mdcat" type="number" inputmode="decimal" min="0" max="180" placeholder="0"><em>/ 180</em></div><div class="msg" aria-live="polite"></div></div>
+<button type="reset">Clear marks</button>
+</form>
+<section>
+<div class="dial">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="track" cx="100" cy="100" r="82"/>
+<circle class="seg" cx="100" cy="100" r="82" pathLength="100" stroke="var(--m)" stroke-dasharray="0 100"/>
+<circle class="seg" cx="100" cy="100" r="82" pathLength="100" stroke="var(--f)" stroke-dasharray="0 100"/>
+<circle class="seg" cx="100" cy="100" r="82" pathLength="100" stroke="var(--d)" stroke-dasharray="0 100"/>
+</svg>
+<div class="center" aria-live="polite"><div id="agg">0.0000</div><small id="note">Enter your marks</small></div>
+</div>
+<ul>
+<li style="--c:var(--m)"><i></i>Matric contribution<b id="c0">0.0000</b></li>
+<li style="--c:var(--f)"><i></i>FSc contribution<b id="c1">0.0000</b></li>
+<li style="--c:var(--d)"><i></i>MDCAT contribution<b id="c2">0.0000</b></li>
+</ul>
+</section>
+</div>
+<footer>Based on the UHS 10-40-50 merit formula. Check the latest UHS admission policy for your year.<br>This is an independent tool, not an official UHS website.</footer>
+</main>
+<script>
+const F=[['matric',1200,10],['fsc',1200,40],['mdcat',180,50]];
+const segs=document.querySelectorAll('.seg'),$=id=>document.getElementById(id);
+function calc(){
+  let total=0,filled=0,bad=false;
+  F.forEach(([id,max,w],i)=>{
+    const el=$(id),v=el.value===''?null:Number(el.value),wrong=el.validity.badInput||(v!==null&&(v<0||v>max));
+    const field=el.closest('.field');
+    field.classList.toggle('err',wrong);
+    field.querySelector('.msg').textContent=wrong?`Enter a number from 0 to ${max}`:'';
+    const c=wrong||v===null?0:v/max*w;
+    if(wrong)bad=true; else if(v!==null)filled++;
+    $('c'+i).textContent=c.toFixed(4);
+    segs[i].style.strokeDasharray=`${c} 100`;
+    segs[i].style.strokeDashoffset=-total;
+    segs[i].style.opacity=c?1:0;
+    total+=c;
+  });
+  $('agg').textContent=bad?'--':total.toFixed(4)+'%';
+  $('note').textContent=bad?'Fix the marked field':filled===3?'Your aggregate':filled?'Partial, add all marks':'Enter your marks';
+}
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc));
+calc();
+</script>
+</body>
+</html>
